@@ -1,0 +1,34 @@
+DOMPETKU + PEMBACA NOTIFIKASI
+
+BUILD
+1. Buka folder ini di Android Studio (File > Open), tunggu Gradle sync selesai.
+2. Build > Build APK(s). Hasil: app/build/outputs/apk/debug/app-debug.apk
+3. Kirim ke HP, install (izinkan "sumber tidak dikenal").
+
+MENGAKTIFKAN PEMBACA NOTIFIKASI
+1. Buka aplikasi, di tab Buku kas tekan "Aktifkan akses", lalu nyalakan Dompetku.
+2. Android 13 ke atas: jika tombolnya abu-abu / ditolak ("pengaturan terbatas"),
+   buka Info aplikasi Dompetku > menu titik tiga (kanan atas) > "Izinkan pengaturan
+   terbatas", lalu ulangi langkah 1.
+3. Setiap notifikasi transaksi (bank / e-wallet) yang terbaca muncul sebagai DRAF.
+   Pilih akun dan kategori, lalu Simpan, atau Buang jika salah.
+
+CATATAN
+- Aplikasi sengaja tanpa izin INTERNET; draf dan data hanya ada di HP.
+- Notifikasi dikenali dari nominal "Rp"/"IDR" + kata kunci (masuk, diterima, bayar,
+  transfer ke, dll). Format tiap aplikasi berbeda, jadi ada yang tak terbaca dan
+  sesekali notifikasi non-transaksi (misalnya promo) ikut masuk: tinggal Buang.
+  Kata kunci bisa diubah di NotifService.java (IN dan OUT).
+- Pada beberapa HP (Xiaomi, Oppo, Vivo, dll) hemat baterai bisa mematikan pembaca
+  notifikasi: matikan pembatasan baterai untuk Dompetku.
+
+TANPA ANDROID STUDIO: BUILD LEWAT GITHUB (gratis, bisa dari browser HP/laptop)
+1. Buat akun di github.com, lalu repositori baru (boleh Private).
+2. Add file > Upload files: seret SEMUA isi folder ini, lalu Commit changes.
+   Jika folder tersembunyi ".github" tidak ikut terunggah, buat manual:
+   Add file > Create new file, nama: .github/workflows/build-apk.yml
+   lalu tempel isi file build-apk.yml (ada di folder ini), Commit.
+3. Buka tab Actions. Workflow "Build APK" jalan otomatis (atau Run workflow).
+4. Tunggu centang hijau (beberapa menit), klik run-nya, turun ke bagian
+   Artifacts, unduh "Dompetku-apk", ekstrak, install app-debug.apk.
+5. Jika merah, buka log langkah yang gagal dan kirim pesan errornya.
